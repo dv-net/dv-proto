@@ -384,6 +384,9 @@ impl serde::Serialize for CreateOrderRequest {
         if !self.address.is_empty() {
             len += 1;
         }
+        if !self.access_token.is_empty() {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("manager.order.v1.CreateOrderRequest", len)?;
         if self.order_type != 0 {
             let v = super::super::common::v1::OrderType::try_from(self.order_type)
@@ -401,6 +404,9 @@ impl serde::Serialize for CreateOrderRequest {
         if !self.address.is_empty() {
             struct_ser.serialize_field("address", &self.address)?;
         }
+        if !self.access_token.is_empty() {
+            struct_ser.serialize_field("accessToken", &self.access_token)?;
+        }
         struct_ser.end()
     }
 }
@@ -416,6 +422,8 @@ impl<'de> serde::Deserialize<'de> for CreateOrderRequest {
             "amount",
             "duration",
             "address",
+            "access_token",
+            "accessToken",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -424,6 +432,7 @@ impl<'de> serde::Deserialize<'de> for CreateOrderRequest {
             Amount,
             Duration,
             Address,
+            AccessToken,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
             fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
@@ -449,6 +458,7 @@ impl<'de> serde::Deserialize<'de> for CreateOrderRequest {
                             "amount" => Ok(GeneratedField::Amount),
                             "duration" => Ok(GeneratedField::Duration),
                             "address" => Ok(GeneratedField::Address),
+                            "accessToken" | "access_token" => Ok(GeneratedField::AccessToken),
                             _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
                         }
                     }
@@ -472,6 +482,7 @@ impl<'de> serde::Deserialize<'de> for CreateOrderRequest {
                 let mut amount__ = None;
                 let mut duration__ = None;
                 let mut address__ = None;
+                let mut access_token__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::OrderType => {
@@ -500,6 +511,12 @@ impl<'de> serde::Deserialize<'de> for CreateOrderRequest {
                             }
                             address__ = Some(map_.next_value()?);
                         }
+                        GeneratedField::AccessToken => {
+                            if access_token__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("accessToken"));
+                            }
+                            access_token__ = Some(map_.next_value()?);
+                        }
                     }
                 }
                 Ok(CreateOrderRequest {
@@ -507,6 +524,7 @@ impl<'de> serde::Deserialize<'de> for CreateOrderRequest {
                     amount: amount__,
                     duration: duration__,
                     address: address__.unwrap_or_default(),
+                    access_token: access_token__.unwrap_or_default(),
                 })
             }
         }

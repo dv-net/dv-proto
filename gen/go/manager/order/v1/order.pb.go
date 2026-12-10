@@ -291,12 +291,15 @@ func (x *BatchCreateOrderResponse) GetOrders() []*Order {
 // @param resource_type - type of resource for the order.
 // @param duration - duration of the order.
 // @param address - address receiving the resource or where the action is being performed.
+// @param access_token - cloud OAuth access token of the account that pays for the order.
 type CreateOrderRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	OrderType     v1.OrderType           `protobuf:"varint,1,opt,name=order_type,json=orderType,proto3,enum=manager.common.v1.OrderType" json:"order_type,omitempty"`
-	Amount        *int64                 `protobuf:"varint,2,opt,name=amount,proto3,oneof" json:"amount,omitempty"`
-	Duration      *durationpb.Duration   `protobuf:"bytes,3,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
-	Address       string                 `protobuf:"bytes,4,opt,name=address,proto3" json:"address,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	OrderType v1.OrderType           `protobuf:"varint,1,opt,name=order_type,json=orderType,proto3,enum=manager.common.v1.OrderType" json:"order_type,omitempty"`
+	Amount    *int64                 `protobuf:"varint,2,opt,name=amount,proto3,oneof" json:"amount,omitempty"`
+	Duration  *durationpb.Duration   `protobuf:"bytes,3,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
+	Address   string                 `protobuf:"bytes,4,opt,name=address,proto3" json:"address,omitempty"`
+	// Cloud OAuth access token of the account that pays for the order.
+	AccessToken   string `protobuf:"bytes,5,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -355,6 +358,13 @@ func (x *CreateOrderRequest) GetDuration() *durationpb.Duration {
 func (x *CreateOrderRequest) GetAddress() string {
 	if x != nil {
 		return x.Address
+	}
+	return ""
+}
+
+func (x *CreateOrderRequest) GetAccessToken() string {
+	if x != nil {
+		return x.AccessToken
 	}
 	return ""
 }
@@ -773,13 +783,14 @@ const file_manager_order_v1_order_proto_rawDesc = "" +
 	"\x17BatchCreateOrderRequest\x12<\n" +
 	"\x06orders\x18\x01 \x03(\v2$.manager.order.v1.CreateOrderRequestR\x06orders\"K\n" +
 	"\x18BatchCreateOrderResponse\x12/\n" +
-	"\x06orders\x18\x01 \x03(\v2\x17.manager.order.v1.OrderR\x06orders\"\xdc\x01\n" +
+	"\x06orders\x18\x01 \x03(\v2\x17.manager.order.v1.OrderR\x06orders\"\xff\x01\n" +
 	"\x12CreateOrderRequest\x12;\n" +
 	"\n" +
 	"order_type\x18\x01 \x01(\x0e2\x1c.manager.common.v1.OrderTypeR\torderType\x12\x1b\n" +
 	"\x06amount\x18\x02 \x01(\x03H\x00R\x06amount\x88\x01\x01\x12:\n" +
 	"\bduration\x18\x03 \x01(\v2\x19.google.protobuf.DurationH\x01R\bduration\x88\x01\x01\x12\x18\n" +
-	"\aaddress\x18\x04 \x01(\tR\aaddressB\t\n" +
+	"\aaddress\x18\x04 \x01(\tR\aaddress\x12!\n" +
+	"\faccess_token\x18\x05 \x01(\tR\vaccessTokenB\t\n" +
 	"\a_amountB\v\n" +
 	"\t_duration\"D\n" +
 	"\x13CreateOrderResponse\x12-\n" +

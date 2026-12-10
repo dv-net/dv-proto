@@ -182,7 +182,7 @@
         "parameters": [
           {
             "name": "body",
-            "description": "CreateOrderRequest creates an order.\n@param order_type - type of order to create.\n@param resource_type - type of resource for the order.\n@param duration - duration of the order.\n@param address - address receiving the resource or where the action is being performed.",
+            "description": "CreateOrderRequest creates an order.\n@param order_type - type of order to create.\n@param resource_type - type of resource for the order.\n@param duration - duration of the order.\n@param address - address receiving the resource or where the action is being performed.\n@param access_token - cloud OAuth access token of the account that pays for the order.",
             "in": "body",
             "required": true,
             "schema": {
@@ -534,9 +534,13 @@
         },
         "address": {
           "type": "string"
+        },
+        "access_token": {
+          "type": "string",
+          "description": "Cloud OAuth access token of the account that pays for the order."
         }
       },
-      "description": "CreateOrderRequest creates an order.\n@param order_type - type of order to create.\n@param resource_type - type of resource for the order.\n@param duration - duration of the order.\n@param address - address receiving the resource or where the action is being performed."
+      "description": "CreateOrderRequest creates an order.\n@param order_type - type of order to create.\n@param resource_type - type of resource for the order.\n@param duration - duration of the order.\n@param address - address receiving the resource or where the action is being performed.\n@param access_token - cloud OAuth access token of the account that pays for the order."
     },
     "manager.order.v1.CreateOrderResponse": {
       "type": "object",
