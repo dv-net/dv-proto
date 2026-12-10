@@ -78,12 +78,15 @@ message BatchCreateOrderResponse {
  * @param resource_type - type of resource for the order.
  * @param duration - duration of the order.
  * @param address - address receiving the resource or where the action is being performed.
+ * @param access_token - cloud OAuth access token of the account that pays for the order.
 */
 message CreateOrderRequest {
 	common.v1.OrderType order_type = 1;	
 	optional int64 amount = 2;
 	optional google.protobuf.Duration duration = 3;
 	string address = 4;
+	// Cloud OAuth access token of the account that pays for the order.
+	string access_token = 5;
 }
 
 /*
