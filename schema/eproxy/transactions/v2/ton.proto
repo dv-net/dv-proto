@@ -25,4 +25,12 @@ message TonAdditionalDataFull {
   optional string compute_skip_reason = 10;
   // Action phase result code (0 if there was no action phase)
   int32 action_result_code = 11;
+  // Everything the network charged the account for in this transaction, in GRAM: total fees
+  // (storage, gas, import, action) and the forward fees of the outgoing messages, which are not
+  // a part of the transaction fee.
+  optional string account_fee = 12;
+  // Signed change of the account balance made by this transaction, in GRAM:
+  // inbound value - outbound values - account_fee.
+  // The sum over all transactions of the account is its balance.
+  optional string balance_change = 13;
 }

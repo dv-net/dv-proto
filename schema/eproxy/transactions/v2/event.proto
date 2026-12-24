@@ -12,6 +12,9 @@ enum EventType {
   EVENT_TYPE_EXCESS = 3;
   // value returned to the sender because the receiver failed (bounced message)
   EVENT_TYPE_BOUNCE = 4;
+  // value attached to a jetton transfer to pay for its execution: sent to the jetton wallet of the
+  // sender and passed on to the jetton wallet of the recipient
+  EVENT_TYPE_JETTON_GAS = 5;
 }
 enum EventStatus {
   EVENT_STATUS_UNSPECIFIED = 0;

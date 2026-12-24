@@ -1759,6 +1759,7 @@ impl serde::Serialize for EventType {
             Self::JettonNotification => "EVENT_TYPE_JETTON_NOTIFICATION",
             Self::Excess => "EVENT_TYPE_EXCESS",
             Self::Bounce => "EVENT_TYPE_BOUNCE",
+            Self::JettonGas => "EVENT_TYPE_JETTON_GAS",
         };
         serializer.serialize_str(variant)
     }
@@ -1775,6 +1776,7 @@ impl<'de> serde::Deserialize<'de> for EventType {
             "EVENT_TYPE_JETTON_NOTIFICATION",
             "EVENT_TYPE_EXCESS",
             "EVENT_TYPE_BOUNCE",
+            "EVENT_TYPE_JETTON_GAS",
         ];
 
         struct GeneratedVisitor;
@@ -1820,6 +1822,7 @@ impl<'de> serde::Deserialize<'de> for EventType {
                     "EVENT_TYPE_JETTON_NOTIFICATION" => Ok(EventType::JettonNotification),
                     "EVENT_TYPE_EXCESS" => Ok(EventType::Excess),
                     "EVENT_TYPE_BOUNCE" => Ok(EventType::Bounce),
+                    "EVENT_TYPE_JETTON_GAS" => Ok(EventType::JettonGas),
                     _ => Err(serde::de::Error::unknown_variant(value, FIELDS)),
                 }
             }
@@ -4615,6 +4618,12 @@ impl serde::Serialize for TonAdditionalDataFull {
         if self.action_result_code != 0 {
             len += 1;
         }
+        if self.account_fee.is_some() {
+            len += 1;
+        }
+        if self.balance_change.is_some() {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("eproxy.transactions.v2.TonAdditionalDataFull", len)?;
         if !self.account.is_empty() {
             struct_ser.serialize_field("account", &self.account)?;
@@ -4653,6 +4662,12 @@ impl serde::Serialize for TonAdditionalDataFull {
         if self.action_result_code != 0 {
             struct_ser.serialize_field("actionResultCode", &self.action_result_code)?;
         }
+        if let Some(v) = self.account_fee.as_ref() {
+            struct_ser.serialize_field("accountFee", v)?;
+        }
+        if let Some(v) = self.balance_change.as_ref() {
+            struct_ser.serialize_field("balanceChange", v)?;
+        }
         struct_ser.end()
     }
 }
@@ -4680,6 +4695,10 @@ impl<'de> serde::Deserialize<'de> for TonAdditionalDataFull {
             "computeSkipReason",
             "action_result_code",
             "actionResultCode",
+            "account_fee",
+            "accountFee",
+            "balance_change",
+            "balanceChange",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -4695,6 +4714,8 @@ impl<'de> serde::Deserialize<'de> for TonAdditionalDataFull {
             ExitCode,
             ComputeSkipReason,
             ActionResultCode,
+            AccountFee,
+            BalanceChange,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
             fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
@@ -4727,6 +4748,8 @@ impl<'de> serde::Deserialize<'de> for TonAdditionalDataFull {
                             "exitCode" | "exit_code" => Ok(GeneratedField::ExitCode),
                             "computeSkipReason" | "compute_skip_reason" => Ok(GeneratedField::ComputeSkipReason),
                             "actionResultCode" | "action_result_code" => Ok(GeneratedField::ActionResultCode),
+                            "accountFee" | "account_fee" => Ok(GeneratedField::AccountFee),
+                            "balanceChange" | "balance_change" => Ok(GeneratedField::BalanceChange),
                             _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
                         }
                     }
@@ -4757,6 +4780,8 @@ impl<'de> serde::Deserialize<'de> for TonAdditionalDataFull {
                 let mut exit_code__ = None;
                 let mut compute_skip_reason__ = None;
                 let mut action_result_code__ = None;
+                let mut account_fee__ = None;
+                let mut balance_change__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::Account => {
@@ -4837,6 +4862,18 @@ impl<'de> serde::Deserialize<'de> for TonAdditionalDataFull {
                                 Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
                             ;
                         }
+                        GeneratedField::AccountFee => {
+                            if account_fee__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("accountFee"));
+                            }
+                            account_fee__ = map_.next_value()?;
+                        }
+                        GeneratedField::BalanceChange => {
+                            if balance_change__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("balanceChange"));
+                            }
+                            balance_change__ = map_.next_value()?;
+                        }
                     }
                 }
                 Ok(TonAdditionalDataFull {
@@ -4851,6 +4888,8 @@ impl<'de> serde::Deserialize<'de> for TonAdditionalDataFull {
                     exit_code: exit_code__.unwrap_or_default(),
                     compute_skip_reason: compute_skip_reason__,
                     action_result_code: action_result_code__.unwrap_or_default(),
+                    account_fee: account_fee__,
+                    balance_change: balance_change__,
                 })
             }
         }

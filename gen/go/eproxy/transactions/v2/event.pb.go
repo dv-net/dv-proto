@@ -34,6 +34,9 @@ const (
 	EventType_EVENT_TYPE_EXCESS EventType = 3
 	// value returned to the sender because the receiver failed (bounced message)
 	EventType_EVENT_TYPE_BOUNCE EventType = 4
+	// value attached to a jetton transfer to pay for its execution: sent to the jetton wallet of the
+	// sender and passed on to the jetton wallet of the recipient
+	EventType_EVENT_TYPE_JETTON_GAS EventType = 5
 )
 
 // Enum value maps for EventType.
@@ -44,6 +47,7 @@ var (
 		2: "EVENT_TYPE_JETTON_NOTIFICATION",
 		3: "EVENT_TYPE_EXCESS",
 		4: "EVENT_TYPE_BOUNCE",
+		5: "EVENT_TYPE_JETTON_GAS",
 	}
 	EventType_value = map[string]int32{
 		"EVENT_TYPE_UNSPECIFIED":         0,
@@ -51,6 +55,7 @@ var (
 		"EVENT_TYPE_JETTON_NOTIFICATION": 2,
 		"EVENT_TYPE_EXCESS":              3,
 		"EVENT_TYPE_BOUNCE":              4,
+		"EVENT_TYPE_JETTON_GAS":          5,
 	}
 )
 
@@ -297,13 +302,14 @@ const file_eproxy_transactions_v2_event_proto_rawDesc = "" +
 	"\a_statusB\n" +
 	"\n" +
 	"\b_commentB\r\n" +
-	"\v_is_bounced*\x92\x01\n" +
+	"\v_is_bounced*\xad\x01\n" +
 	"\tEventType\x12\x1a\n" +
 	"\x16EVENT_TYPE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13EVENT_TYPE_TRANSFER\x10\x01\x12\"\n" +
 	"\x1eEVENT_TYPE_JETTON_NOTIFICATION\x10\x02\x12\x15\n" +
 	"\x11EVENT_TYPE_EXCESS\x10\x03\x12\x15\n" +
-	"\x11EVENT_TYPE_BOUNCE\x10\x04*^\n" +
+	"\x11EVENT_TYPE_BOUNCE\x10\x04\x12\x19\n" +
+	"\x15EVENT_TYPE_JETTON_GAS\x10\x05*^\n" +
 	"\vEventStatus\x12\x1c\n" +
 	"\x18EVENT_STATUS_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14EVENT_STATUS_SUCCESS\x10\x01\x12\x17\n" +
