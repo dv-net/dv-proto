@@ -46,8 +46,16 @@ type TonAdditionalDataFull struct {
 	ComputeSkipReason *string `protobuf:"bytes,10,opt,name=compute_skip_reason,json=computeSkipReason,proto3,oneof" json:"compute_skip_reason,omitempty"`
 	// Action phase result code (0 if there was no action phase)
 	ActionResultCode int32 `protobuf:"varint,11,opt,name=action_result_code,json=actionResultCode,proto3" json:"action_result_code,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// Everything the network charged the account for in this transaction, in GRAM: total fees
+	// (storage, gas, import, action) and the forward fees of the outgoing messages, which are not
+	// a part of the transaction fee.
+	AccountFee *string `protobuf:"bytes,12,opt,name=account_fee,json=accountFee,proto3,oneof" json:"account_fee,omitempty"`
+	// Signed change of the account balance made by this transaction, in GRAM:
+	// inbound value - outbound values - account_fee.
+	// The sum over all transactions of the account is its balance.
+	BalanceChange *string `protobuf:"bytes,13,opt,name=balance_change,json=balanceChange,proto3,oneof" json:"balance_change,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TonAdditionalDataFull) Reset() {
@@ -157,11 +165,25 @@ func (x *TonAdditionalDataFull) GetActionResultCode() int32 {
 	return 0
 }
 
+func (x *TonAdditionalDataFull) GetAccountFee() string {
+	if x != nil && x.AccountFee != nil {
+		return *x.AccountFee
+	}
+	return ""
+}
+
+func (x *TonAdditionalDataFull) GetBalanceChange() string {
+	if x != nil && x.BalanceChange != nil {
+		return *x.BalanceChange
+	}
+	return ""
+}
+
 var File_eproxy_transactions_v2_ton_proto protoreflect.FileDescriptor
 
 const file_eproxy_transactions_v2_ton_proto_rawDesc = "" +
 	"\n" +
-	" eproxy/transactions/v2/ton.proto\x12\x16eproxy.transactions.v2\"\x88\x03\n" +
+	" eproxy/transactions/v2/ton.proto\x12\x16eproxy.transactions.v2\"\xfd\x03\n" +
 	"\x15TonAdditionalDataFull\x12\x18\n" +
 	"\aaccount\x18\x01 \x01(\tR\aaccount\x12\x0e\n" +
 	"\x02lt\x18\x02 \x01(\x04R\x02lt\x12 \n" +
@@ -177,8 +199,13 @@ const file_eproxy_transactions_v2_ton_proto_rawDesc = "" +
 	"\texit_code\x18\t \x01(\x05R\bexitCode\x123\n" +
 	"\x13compute_skip_reason\x18\n" +
 	" \x01(\tH\x00R\x11computeSkipReason\x88\x01\x01\x12,\n" +
-	"\x12action_result_code\x18\v \x01(\x05R\x10actionResultCodeB\x16\n" +
-	"\x14_compute_skip_reasonB\xe9\x01\n" +
+	"\x12action_result_code\x18\v \x01(\x05R\x10actionResultCode\x12$\n" +
+	"\vaccount_fee\x18\f \x01(\tH\x01R\n" +
+	"accountFee\x88\x01\x01\x12*\n" +
+	"\x0ebalance_change\x18\r \x01(\tH\x02R\rbalanceChange\x88\x01\x01B\x16\n" +
+	"\x14_compute_skip_reasonB\x0e\n" +
+	"\f_account_feeB\x11\n" +
+	"\x0f_balance_changeB\xe9\x01\n" +
 	"\x1acom.eproxy.transactions.v2B\bTonProtoP\x01ZGgithub.com/dv-net/dv-proto/gen/go/eproxy/transactions/v2;transactionsv2\xa2\x02\x03ETX\xaa\x02\x16Eproxy.Transactions.V2\xca\x02\x16Eproxy\\Transactions\\V2\xe2\x02\"Eproxy\\Transactions\\V2\\GPBMetadata\xea\x02\x18Eproxy::Transactions::V2b\x06proto3"
 
 var (

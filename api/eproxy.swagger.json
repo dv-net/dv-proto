@@ -3108,10 +3108,11 @@
         "EVENT_TYPE_TRANSFER",
         "EVENT_TYPE_JETTON_NOTIFICATION",
         "EVENT_TYPE_EXCESS",
-        "EVENT_TYPE_BOUNCE"
+        "EVENT_TYPE_BOUNCE",
+        "EVENT_TYPE_JETTON_GAS"
       ],
       "default": "EVENT_TYPE_UNSPECIFIED",
-      "title": "- EVENT_TYPE_JETTON_NOTIFICATION: Service value movements that are not payments (TON). They carry real value but must not be\ncredited as deposits:\njetton wallet notifies its owner about received jettons (usually 1 nanogram attached)\n - EVENT_TYPE_EXCESS: unused fees returned to the sender after a jetton transfer or another contract call\n - EVENT_TYPE_BOUNCE: value returned to the sender because the receiver failed (bounced message)"
+      "title": "- EVENT_TYPE_JETTON_NOTIFICATION: Service value movements that are not payments (TON). They carry real value but must not be\ncredited as deposits:\njetton wallet notifies its owner about received jettons (usually 1 nanogram attached)\n - EVENT_TYPE_EXCESS: unused fees returned to the sender after a jetton transfer or another contract call\n - EVENT_TYPE_BOUNCE: value returned to the sender because the receiver failed (bounced message)\n - EVENT_TYPE_JETTON_GAS: value attached to a jetton transfer to pay for its execution: sent to the jetton wallet of the\nsender and passed on to the jetton wallet of the recipient"
     },
     "eproxy.transactions.v2.FindRequest": {
       "type": "object",
@@ -3543,6 +3544,14 @@
           "type": "integer",
           "format": "int32",
           "title": "Action phase result code (0 if there was no action phase)"
+        },
+        "account_fee": {
+          "type": "string",
+          "description": "Everything the network charged the account for in this transaction, in GRAM: total fees\n(storage, gas, import, action) and the forward fees of the outgoing messages, which are not\na part of the transaction fee."
+        },
+        "balance_change": {
+          "type": "string",
+          "description": "Signed change of the account balance made by this transaction, in GRAM:\ninbound value - outbound values - account_fee.\nThe sum over all transactions of the account is its balance."
         }
       },
       "description": "TonAdditionalDataFull is TON-specific transaction data.\nA TON transaction is identified by (account, lt, hash)."

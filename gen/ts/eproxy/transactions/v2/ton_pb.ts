@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file eproxy/transactions/v2/ton.proto.
  */
 export const file_eproxy_transactions_v2_ton: GenFile = /*@__PURE__*/
-  fileDesc("CiBlcHJveHkvdHJhbnNhY3Rpb25zL3YyL3Rvbi5wcm90bxIWZXByb3h5LnRyYW5zYWN0aW9ucy52MiKPAgoVVG9uQWRkaXRpb25hbERhdGFGdWxsEg8KB2FjY291bnQYASABKAkSCgoCbHQYAiABKAQSFAoMcHJldl90eF9oYXNoGAMgASgJEhIKCnByZXZfdHhfbHQYBCABKAQSEQoJd29ya2NoYWluGAUgASgFEg0KBXNoYXJkGAYgASgJEhMKC3NoYXJkX3NlcW5vGAcgASgNEg8KB2Fib3J0ZWQYCCABKAgSEQoJZXhpdF9jb2RlGAkgASgFEiAKE2NvbXB1dGVfc2tpcF9yZWFzb24YCiABKAlIAIgBARIaChJhY3Rpb25fcmVzdWx0X2NvZGUYCyABKAVCFgoUX2NvbXB1dGVfc2tpcF9yZWFzb25C6QEKGmNvbS5lcHJveHkudHJhbnNhY3Rpb25zLnYyQghUb25Qcm90b1ABWkdnaXRodWIuY29tL2R2LW5ldC9kdi1wcm90by9nZW4vZ28vZXByb3h5L3RyYW5zYWN0aW9ucy92Mjt0cmFuc2FjdGlvbnN2MqICA0VUWKoCFkVwcm94eS5UcmFuc2FjdGlvbnMuVjLKAhZFcHJveHlcVHJhbnNhY3Rpb25zXFYy4gIiRXByb3h5XFRyYW5zYWN0aW9uc1xWMlxHUEJNZXRhZGF0YeoCGEVwcm94eTo6VHJhbnNhY3Rpb25zOjpWMmIGcHJvdG8z");
+  fileDesc("CiBlcHJveHkvdHJhbnNhY3Rpb25zL3YyL3Rvbi5wcm90bxIWZXByb3h5LnRyYW5zYWN0aW9ucy52MiLpAgoVVG9uQWRkaXRpb25hbERhdGFGdWxsEg8KB2FjY291bnQYASABKAkSCgoCbHQYAiABKAQSFAoMcHJldl90eF9oYXNoGAMgASgJEhIKCnByZXZfdHhfbHQYBCABKAQSEQoJd29ya2NoYWluGAUgASgFEg0KBXNoYXJkGAYgASgJEhMKC3NoYXJkX3NlcW5vGAcgASgNEg8KB2Fib3J0ZWQYCCABKAgSEQoJZXhpdF9jb2RlGAkgASgFEiAKE2NvbXB1dGVfc2tpcF9yZWFzb24YCiABKAlIAIgBARIaChJhY3Rpb25fcmVzdWx0X2NvZGUYCyABKAUSGAoLYWNjb3VudF9mZWUYDCABKAlIAYgBARIbCg5iYWxhbmNlX2NoYW5nZRgNIAEoCUgCiAEBQhYKFF9jb21wdXRlX3NraXBfcmVhc29uQg4KDF9hY2NvdW50X2ZlZUIRCg9fYmFsYW5jZV9jaGFuZ2VC6QEKGmNvbS5lcHJveHkudHJhbnNhY3Rpb25zLnYyQghUb25Qcm90b1ABWkdnaXRodWIuY29tL2R2LW5ldC9kdi1wcm90by9nZW4vZ28vZXByb3h5L3RyYW5zYWN0aW9ucy92Mjt0cmFuc2FjdGlvbnN2MqICA0VUWKoCFkVwcm94eS5UcmFuc2FjdGlvbnMuVjLKAhZFcHJveHlcVHJhbnNhY3Rpb25zXFYy4gIiRXByb3h5XFRyYW5zYWN0aW9uc1xWMlxHUEJNZXRhZGF0YeoCGEVwcm94eTo6VHJhbnNhY3Rpb25zOjpWMmIGcHJvdG8z");
 
 /**
  * TonAdditionalDataFull is TON-specific transaction data.
@@ -91,6 +91,24 @@ export type TonAdditionalDataFull = Message<"eproxy.transactions.v2.TonAdditiona
    * @generated from field: int32 action_result_code = 11;
    */
   actionResultCode: number;
+
+  /**
+   * Everything the network charged the account for in this transaction, in GRAM: total fees
+   * (storage, gas, import, action) and the forward fees of the outgoing messages, which are not
+   * a part of the transaction fee.
+   *
+   * @generated from field: optional string account_fee = 12;
+   */
+  accountFee?: string;
+
+  /**
+   * Signed change of the account balance made by this transaction, in GRAM:
+   * inbound value - outbound values - account_fee.
+   * The sum over all transactions of the account is its balance.
+   *
+   * @generated from field: optional string balance_change = 13;
+   */
+  balanceChange?: string;
 };
 
 /**
